@@ -1,0 +1,31 @@
+{
+  "root_seed_entropy": 142326299556937463906789507176145925474,
+  "git_commit": "5901b8db6a24ab1d4c823f45754937a3a310ee4c",
+  "config": {
+    "RHO_GRID": [
+      0.0,
+      0.3,
+      0.6,
+      0.9
+    ],
+    "N_DRAWS_PER_RHO": 30,
+    "N_TRAIN": 2000,
+    "N_POOL": 1000,
+    "B": 20,
+    "NUM_FEATURES": 10,
+    "NUM_SAMPLES": 5000,
+    "D_REPS": 150,
+    "model": "LogisticRegression(C=np.inf)"
+  },
+  "package_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1",
+    "lime": "0.2.0.1",
+    "matplotlib": "3.11.2",
+    "python": "3.13.5"
+  },
+  "package_version_mismatches": [],
+  "resumed_at": []
+}
