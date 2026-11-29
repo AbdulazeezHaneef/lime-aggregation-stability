@@ -60,7 +60,8 @@ def make_figure(df: pd.DataFrame):
     if (df["ci_lo"] > df["point_inflation_ratio"]).any() or (
         df["point_inflation_ratio"] > df["ci_hi"]
     ).any():
-        raise ValueError("Each point estimate must lie within its confidence interval.")
+        raise ValueError(
+            "Each point estimate must lie within its confidence interval.")
 
     set_publication_style()
 
@@ -89,7 +90,7 @@ def make_figure(df: pd.DataFrame):
         linestyle=(0, (1, 2)),
         linewidth=1.0,
         zorder=1,
-        label=f"Pre-registered gate ({GATE})",
+        label=f"Pre-specified gate ({GATE})",
     )
 
     ax.errorbar(
