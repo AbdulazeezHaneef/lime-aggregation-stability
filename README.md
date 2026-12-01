@@ -20,13 +20,14 @@ between a true predictive feature and its shadow (rho = 0.0, 0.3, 0.6,
 0.9). For each, the variance of LIME's weight on the shadow feature was
 measured across repeated LIME calls, separately for SP-LIME-selected
 and randomly-selected instances, and compared as an inflation ratio
-(SP-LIME / random), against a pre-registered meaningfulness gate
-(95% CI lower bound > 1.5).
+(SP-LIME / random), against a pre-specified meaningfulness gate
+(95% CI upper bound ≥ 1.5).
 
 **Result**: the inflation ratio stayed close to 1.0 at every
-correlation level (0.958 to 1.017), with no 95% CI approaching the 1.5
-gate. No evidence that SP-LIME inflates explanation instability
-relative to random instance selection, at any correlation level tested.
+correlation level (0.958 to 1.017), with no 95% CI upper bound
+approaching the 1.5 gate. No evidence that SP-LIME inflates explanation
+instability relative to random instance selection, at any correlation
+level tested.
 
 ## Repository structure
 - `src/methods/` — all pipeline scripts (generation, diagnostics,
@@ -34,7 +35,8 @@ relative to random instance selection, at any correlation level tested.
 - `data/raw/pilot/` — pilot-stage data and diagnostic outputs
   (N_DRAWS_PER_RHO=30, D_REPS=150, B=20).
 - `data/raw/main_grid/` — main-grid data and results
-  (N_DRAWS_PER_RHO=202, D_REPS=202, B=3).
+  (N_DRAWS_PER_RHO=202, D_REPS=202, B=3), including the main-grid
+  variance decomposition (`variance_decomposition_main_grid.csv`).
 - `figures/` — Figure 1 (instability by correlation) and Figure 2
   (inflation ratio forest plot), as generated.
 - `tables/` — Table 1 (design summary), Table 2 (headline result),
@@ -42,11 +44,11 @@ relative to random instance selection, at any correlation level tested.
   supplementary).
 
 ## Setup
-```
+
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-```
+
 
 ## Reproducing the results
 
@@ -59,7 +61,7 @@ Run in this order:
 3. `src/methods/hierarchy_convergence_check.py` — motivates the
    variance decomposition below.
 4. `src/methods/variance_decomposition_check.py` — ANOVA variance
-   decomposition (tau-squared, sigma-squared, ICC).
+   decomposition (tau-squared, sigma-squared, ICC), at pilot precision.
 5. `src/methods/pool_regeneration_check.py`, then
    `src/methods/pool_regen_vs_tau2_check.py` — pool-regeneration
    variance, resolved against the decomposition above.
@@ -81,9 +83,15 @@ corrected method in the main-grid stage below.
 2. `src/methods/verify_main_grid_integrity.py` — confirms every
    expected output file and row count is present.
 3. `src/methods/r2_extraction_check.py` — local-fidelity (R²) check.
-4. `src/methods/nested_pool_bootstrap_ci_check.py` — produces the
+4. `src/methods/nested_pool_bootstrap_ci_check.py` (v3) — produces the
    nested-sensitivity result (wider CIs under the pool-regeneration
-   correction).
+   correction); its output's threshold-verdict column is
+   `upper_exceeds_threshold` (CI upper bound vs. the 1.5 gate), matching
+   the gate direction stated in the manuscript.
+5. `src/methods/variance_decomposition_check_main_grid.py` — same
+   ANOVA decomposition as the pilot-stage script, applied to
+   `per_instance_variances.csv` at main-grid precision, superseding the
+   pilot-stage ICC values for the headline result's own precision.
 
 Optional independent checks, not required to reproduce the primary
 result: `src/methods/bootstrap_ci_recheck.py`,
@@ -100,4 +108,3 @@ Each stage is seeded (SEED=0 convention) and its root seed, git commit
 hash, full config, and installed package versions are recorded in
 `run_manifest.json` under each of `data/raw/pilot/` and
 `data/raw/main_grid/`.
-
